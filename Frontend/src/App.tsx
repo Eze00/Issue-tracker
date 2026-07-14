@@ -1,16 +1,23 @@
-
-import './App.css'
+import { Route, Routes } from 'react-router-dom';
+import { Navbar } from './components/Navbar';
+import { CreateIssue } from './pages/CreateIssue';
+import { EditIssue } from './pages/EditIssue';
+import { Home } from './pages/Home';
+import './App.css';
 
 function App() {
-
   return (
     <>
-      <section id="center">
-        <div>Start now</div>
-       
-      </section>
+      <Navbar />
+      <main className="page-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/issues/new" element={<CreateIssue />} />
+          <Route path="/issues/:id/edit" element={<EditIssue />} />
+        </Routes>
+      </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
